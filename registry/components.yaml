@@ -792,3 +792,264 @@ components:
           - {name: tier1, checks: [z0evals.t1.pages, z0evals.t1.validate, z0evals.t1.expire_claims, z0evals.t1.optchat_validate, z0evals.t1.optchat_tests, z0evals.t1.audit_source, z0evals.t1.posts_tests]}
           - {name: tier2, checks: [z0evals.web.typecheck, z0evals.web.audit]}
       remediations: [skip_web_tier_offline, mark_unavailable]
+
+  hermes-evd:
+    name: hermes-evd
+    repo: kvnloo/hermes-evd
+    kind: runtime
+    status: experimental
+    execution: canary
+    owner: Runtime
+    summary: >
+      Private, event-driven ops invariants for Hermes: durable approval records, parked-card waits, rate-limit breaker, disk pressure, done-gate and sticky denies. Stdlib Python, no timers, no model in the fix path.
+    required: false
+    profiles: []
+    depends_on: []
+    integrates_with: [z0live, glide]
+    provides: []
+    consumes: []
+    install:
+      clone: https://github.com/kvnloo/hermes-evd.git
+      branch: main
+      ref: bcb98c51cf2a68e54e89f193afe004144b242527
+      command: echo 'Private repo; not installable from this registry.'
+    boundaries:
+      owns: ["approval records and timeouts (durable, never a silent deny)", "parked-card waits and wake-on-condition", "provider rate-limit breaker", "disk-pressure admission and reclaim", "done-gate (a card's own check must agree before it completes)", "sticky deny (a guard deny repeats across reroutes)", "cardwatch (card cleanup on completion; in flight on the card-cleanup-enforce branch, not yet on main)"]
+      not_here: ["biometric approver and signing (z0live)", "correction-learning hooks (hermes-rsi)", "wellbeing holds and interruption suppression (limitless)", "privilege escalation (hermes-privilege-broker)", "Hermes core and gateway code"]
+    onboard:
+      gate: generic
+      steps: []
+  hermes-rsi:
+    name: hermes-rsi
+    repo: kvnloo/hermes-rsi
+    kind: plugin
+    status: experimental
+    execution: canary
+    owner: Runtime
+    summary: >
+      Soft pre_verify correction-learning for Hermes with treat/control A/B logging. One nudge per turn; never a hard gate.
+    required: false
+    profiles: []
+    depends_on: []
+    integrates_with: [glide, hermes-evd]
+    provides: []
+    consumes: []
+    install:
+      clone: https://github.com/kvnloo/hermes-rsi.git
+      branch: main
+      ref: 1fb9c0c60e0fdbd06c5183949e4209bafb3c3b39
+      command: echo 'Boundary entry only; install from the repo README.'
+    boundaries:
+      owns: ["soft pre_verify hook (one nudge per turn)", "correction learning from verify outcomes", "treat/control A/B arms and their log"]
+      not_here: ["hard gates or blocking verification (hermes-evd donegate owns the done-gate)", "corrections memory store and recall (glide)", "approvals and sessions (Hermes)"]
+    onboard:
+      gate: generic
+      steps: []
+  glide:
+    name: Glide
+    repo: kvnloo/glide
+    kind: plugin
+    status: experimental
+    execution: canary
+    owner: Interface
+    summary: >
+      Hermes plugin: local corrections memory plus focus blocks and digests, with a Tern frontend forked from hermes-tern.
+    required: false
+    profiles: []
+    depends_on: []
+    integrates_with: [z0intelligence, limitless, hermes-rsi]
+    provides: []
+    consumes: []
+    install:
+      clone: https://github.com/kvnloo/glide.git
+      branch: main
+      ref: 834ac4ef3ea440f0937f7f8f23a4bab449f889cd
+      command: echo 'Boundary entry only; install from the repo README.'
+    boundaries:
+      owns: ["attention.json schema and its path (<profile>/glide/attention.json)", "corrections memory (recall, offload)", "focus and wind-down digests", "Tern frontend cards"]
+      not_here: ["wellbeing state tools and interruption-suppression schema (limitless)", "flow PID math (flow-director)", "harness runtime and approvals (Hermes)", "source memory databases (z0intelligence)"]
+    onboard:
+      gate: generic
+      steps: []
+  hermes-idle-compact:
+    name: hermes-idle-compact
+    repo: kvnloo/hermes-idle-compact
+    kind: plugin
+    status: experimental
+    execution: canary
+    owner: Runtime
+    summary: >
+      Cache-TTL-aware automatic idle compaction context engine plugin for Hermes.
+    required: false
+    profiles: []
+    depends_on: []
+    integrates_with: []
+    provides: []
+    consumes: []
+    install:
+      clone: https://github.com/kvnloo/hermes-idle-compact.git
+      branch: main
+      ref: b6536338f379007c2861e5ba1f9cdb2d4f8afc5e
+      command: echo 'Boundary entry only; install from the repo README.'
+    boundaries:
+      owns: ["idle context compaction plugin", "cache-TTL-aware compaction timing"]
+      not_here: ["Hermes core compaction and context engine", "corrections memory (glide)", "token accounting (tokenomics)"]
+    onboard:
+      gate: generic
+      steps: []
+  hermes-privilege-broker:
+    name: hermes-privilege-broker
+    repo: kvnloo/hermes-privilege-broker
+    kind: plugin
+    status: experimental
+    execution: canary
+    owner: Runtime
+    summary: >
+      One-time, human-approved privilege broker for Hermes. Typed operations; no reusable sudo password.
+    required: false
+    profiles: []
+    depends_on: []
+    integrates_with: [hermes-evd, z0live]
+    provides: []
+    consumes: []
+    install:
+      clone: https://github.com/kvnloo/hermes-privilege-broker.git
+      branch: main
+      ref: 289fc907bd2d39823c876b4807dcf02b87df0742
+      command: echo 'Boundary entry only; install from the repo README.'
+    boundaries:
+      owns: ["typed privilege operations", "one-time human approval per operation", "no stored or reusable sudo password"]
+      not_here: ["approval UI and biometric signing (z0live)", "approval timeouts and sticky denies (hermes-evd)", "general command execution"]
+    onboard:
+      gate: generic
+      steps: []
+  oss-factory:
+    name: oss-factory
+    repo: kvnloo/oss-factory
+    kind: research
+    status: experimental
+    execution: canary
+    owner: Research
+    summary: >
+      Zer0 OSS contribution factory: human-in-the-loop contract, traction formula, live outcomes, and the contrib_rsi preflight and audit.
+    required: false
+    profiles: []
+    depends_on: []
+    integrates_with: [z0evals]
+    provides: []
+    consumes: []
+    install:
+      clone: https://github.com/kvnloo/oss-factory.git
+      branch: main
+      ref: 5bd64af3c957137b7078fa6a10cd96b592b92db7
+      command: echo 'Private repo; not installable from this registry.'
+    boundaries:
+      owns: ["contrib_rsi preflight and audit", "Rule 7 enforcement (read the target repo's live rules first)", "HITL factory control plane", "cross-repo plans"]
+      not_here: ["code that lives in the target repos (each repo's own AGENTS.md)", "component ownership map (z0)", "eval publication (z0evals)"]
+    onboard:
+      gate: generic
+      steps: []
+  taste-skill:
+    name: taste-skill
+    repo: kvnloo/taste-skill
+    kind: research
+    status: experimental
+    execution: canary
+    owner: Interface
+    summary: >
+      High-agency frontend taste skill and taste atlas: visual and product taste, the radial-atlas taxonomy. Fork of the public skill; the private corpus is taste-data.
+    required: false
+    profiles: []
+    depends_on: []
+    integrates_with: []
+    provides: []
+    consumes: []
+    install:
+      clone: https://github.com/kvnloo/taste-skill.git
+      branch: main
+      ref: 72844fc549f5657a4f92a62bfa13a774f5ec9f17
+      command: echo 'Boundary entry only; install from the repo README.'
+    boundaries:
+      owns: ["visual and product taste atlas (examples/taste-atlas)", "radial-atlas taxonomy and taste-lab pipeline", "private taste-data corpus (via TASTE_DATA_DIR)"]
+      not_here: ["interruption suppression and wellbeing holds (limitless)", "attention.json (glide)", "agent runtime"]
+    onboard:
+      gate: generic
+      steps: []
+  z0-phone-controls:
+    name: z0-phone-controls
+    repo: kvnloo/z0-phone-controls
+    kind: interface
+    status: experimental
+    execution: canary
+    owner: Interface
+    summary: >
+      Android companion (com.z0.phoneutils): Sleep mode overlay and 2-finger gesture, default-assistant switcher tile, and the z0 control plane that z0live drives.
+    required: false
+    profiles: []
+    depends_on: []
+    integrates_with: [z0live, limitless, dash]
+    provides: []
+    consumes: []
+    install:
+      clone: https://github.com/kvnloo/z0-phone-controls.git
+      branch: feat/z0-control-pack-t_6edac0ce
+      ref: 784d70cd50dce0adea28fc0cc6f162b300269179
+      command: echo 'Private repo; not installable from this registry.'
+    boundaries:
+      owns: ["Sleep mode gesture and translucent dismiss overlay", "assistant switcher Quick Settings tile", "z0 control plane actions (content provider and receiver)"]
+      not_here: ["scheduling and wellbeing policy (limitless)", "approval signing and the biometric approver endpoints (z0live; no biometric sheet in this repo yet)", "voice runtime (z0live)"]
+    onboard:
+      gate: generic
+      steps: []
+  z0live:
+    name: z0live
+    repo: kvnloo/z0live
+    kind: interface
+    status: experimental
+    execution: canary
+    owner: Interface
+    summary: >
+      Realtime voice runtime and Hermes plugin connecting mobile and room voice calls to GPT-Live or Grok Voice, with multi-lane delegation.
+    required: false
+    profiles: []
+    depends_on: []
+    integrates_with: [z0-phone-controls, hermes-evd, hermes-privilege-broker, dash]
+    provides: []
+    consumes: []
+    install:
+      clone: https://github.com/kvnloo/z0live.git
+      branch: main
+      ref: 7d7cf3df5fa2d518cf1a39ef38b191ca60e0a30d
+      command: echo 'Boundary entry only; install from the repo README.'
+    boundaries:
+      owns: ["voice and call conductor", "/v1/approvals/* signed, single-use biometric approver", "PhoneRouter (zero-LLM route into the z0 controls plane)"]
+      not_here: ["Hermes core, approvals state and sessions (Hermes)", "wellbeing holds and modes (limitless)", "phone-side control actions (z0-phone-controls)"]
+    onboard:
+      gate: generic
+      steps: []
+  flow-director:
+    name: flow-director
+    repo: kvnloo/flow-director
+    kind: measurement
+    status: experimental
+    execution: canary
+    owner: Measurement
+    summary: >
+      Human-performance telemetry kernel: the osu! UR/RT/SSRT kernel, the 15%-error Flow PID and the Overload-to-Release contextual-bandit director.
+    required: false
+    profiles: []
+    depends_on: []
+    integrates_with: [limitless, flow]
+    provides: []
+    consumes: []
+    install:
+      clone: https://github.com/kvnloo/flow-director.git
+      branch: main
+      ref: 210f130ea767b788505639777b47d8d325ee6221
+      command: echo 'Private repo; not installable from this registry.'
+    boundaries:
+      owns: ["Flow PID math (15% error target)", "Slingshot Overload-to-Release N-of-1 timing (Thompson sampling, ledger)", "timing telemetry kernel; reusable by limitless"]
+      not_here: ["wellbeing holds, modes and send gating (limitless)", "OS prediction and routine mining (flow)", "attention.json (glide)"]
+    onboard:
+      gate: generic
+      steps: []
