@@ -6,6 +6,7 @@ components:
     name: OMP (Oh My Pi)
     repo: kvnloo/oh-my-pi
     kind: runtime
+    layer: L2S
     status: canary
     execution: canary
     owner: Runtime
@@ -80,6 +81,7 @@ components:
     name: Tokenomics
     repo: kvnloo/tokenomics
     kind: measurement
+    layer: L2S
     status: experimental
     execution: live
     owner: Measurement
@@ -136,6 +138,7 @@ components:
     name: Flow
     repo: kvnloo/.files
     kind: desktop
+    layer: L2S
     status: experimental
     execution: shadow
     owner: Desktop
@@ -183,6 +186,7 @@ components:
     name: z0intelligence
     repo: kvnloo/z0intelligence
     kind: intelligence
+    layer: L2S
     status: experimental
     execution: log_only
     owner: Personal Intelligence
@@ -302,6 +306,7 @@ components:
     name: Kerdoios
     repo: kvnloo/kerdoios
     kind: compute
+    layer: L2S
     status: experimental
     execution: live
     owner: Compute
@@ -348,6 +353,7 @@ components:
     name: Evolution Lab
     repo: kvnloo/evolution-lab
     kind: research
+    layer: L2S
     status: experimental
     execution: shadow
     owner: Research
@@ -393,6 +399,7 @@ components:
     name: frontier-kb
     repo: kvnloo/frontier-kb
     kind: research
+    layer: L2S
     status: experimental
     execution: shadow
     owner: Research
@@ -429,6 +436,7 @@ components:
     name: AODL
     repo: kvnloo/aodl
     kind: contract
+    layer: L2S
     status: experimental
     execution: shadow
     owner: Contracts
@@ -472,6 +480,7 @@ components:
     name: AgentTrace
     repo: kvnloo/agenttrace
     kind: observability
+    layer: L2S
     status: experimental
     execution: log_only
     owner: Observability
@@ -516,6 +525,7 @@ components:
     name: Memento
     repo: kvnloo/Memento
     kind: memory
+    layer: L2S
     status: idea
     execution: shadow
     owner: Memory
@@ -543,6 +553,7 @@ components:
     name: Limitless
     repo: kvnloo/limitless
     kind: plugin
+    layer: L2P
     status: experimental
     execution: canary
     owner: Personal Intelligence
@@ -598,6 +609,7 @@ components:
     name: Dash
     repo: kvnloo/dash
     kind: interface
+    layer: L2S
     status: canary
     execution: live
     owner: Interface
@@ -704,6 +716,7 @@ components:
     name: z0evals
     repo: kvnloo/z0evals
     kind: research
+    layer: L2S
     status: stable
     execution: live
     owner: Research
@@ -803,6 +816,7 @@ components:
     name: hermes-evd
     repo: kvnloo/hermes-evd
     kind: runtime
+    layer: L2S
     status: experimental
     execution: canary
     owner: Runtime
@@ -829,6 +843,7 @@ components:
     name: hermes-rsi
     repo: kvnloo/hermes-rsi
     kind: plugin
+    layer: L2P
     status: experimental
     execution: canary
     owner: Runtime
@@ -855,6 +870,7 @@ components:
     name: Glide
     repo: kvnloo/glide
     kind: plugin
+    layer: L2P
     status: experimental
     execution: canary
     owner: Interface
@@ -881,6 +897,7 @@ components:
     name: hermes-idle-compact
     repo: kvnloo/hermes-idle-compact
     kind: plugin
+    layer: L2P
     status: experimental
     execution: canary
     owner: Runtime
@@ -907,6 +924,7 @@ components:
     name: hermes-privilege-broker
     repo: kvnloo/hermes-privilege-broker
     kind: plugin
+    layer: L2P
     status: experimental
     execution: canary
     owner: Runtime
@@ -933,6 +951,7 @@ components:
     name: oss-factory
     repo: kvnloo/oss-factory
     kind: research
+    layer: L2S
     status: experimental
     execution: canary
     owner: Research
@@ -959,6 +978,7 @@ components:
     name: taste-skill
     repo: kvnloo/taste-skill
     kind: research
+    layer: L2S
     status: experimental
     execution: canary
     owner: Interface
@@ -985,6 +1005,7 @@ components:
     name: z0-phone-controls
     repo: kvnloo/z0-phone-controls
     kind: interface
+    layer: L2S
     status: experimental
     execution: canary
     owner: Interface
@@ -1011,6 +1032,7 @@ components:
     name: z0live
     repo: kvnloo/z0live
     kind: interface
+    layer: L2S
     status: experimental
     execution: canary
     owner: Interface
@@ -1037,6 +1059,7 @@ components:
     name: flow-director
     repo: kvnloo/flow-director
     kind: measurement
+    layer: L2S
     status: experimental
     execution: canary
     owner: Measurement
