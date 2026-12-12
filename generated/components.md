@@ -9,13 +9,13 @@
 | `flow` | Flow | desktop | experimental | shadow | `kvnloo/.files` | `5259013185d9` |
 | `flow-director` | flow-director | measurement | experimental | canary | `kvnloo/flow-director` | `210f130ea767` |
 | `frontier-kb` | frontier-kb | research | experimental | shadow | `kvnloo/frontier-kb` | `22b4c0f1088a` |
-| `glide` | Glide | plugin | experimental | canary | `kvnloo/glide` | `834ac4ef3ea4` |
-| `hermes-evd` | hermes-evd | runtime | experimental | canary | `kvnloo/hermes-evd` | `bcb98c51cf2a` |
+| `glide` | Glide | plugin | experimental | canary | `kvnloo/glide` | `c0d03d1611d6` |
+| `hermes-evd` | hermes-evd | runtime | experimental | canary | `kvnloo/hermes-evd` | `9902d244a1d3` |
 | `hermes-idle-compact` | hermes-idle-compact | plugin | experimental | canary | `kvnloo/hermes-idle-compact` | `b6536338f379` |
 | `hermes-privilege-broker` | hermes-privilege-broker | plugin | experimental | canary | `kvnloo/hermes-privilege-broker` | `289fc907bd2d` |
 | `hermes-rsi` | hermes-rsi | plugin | experimental | canary | `kvnloo/hermes-rsi` | `1fb9c0c60e0f` |
 | `kerdoios` | Kerdoios | compute | experimental | live | `kvnloo/kerdoios` | `cdb43b05a328` |
-| `limitless` | Limitless | plugin | experimental | canary | `kvnloo/limitless` | `795dffba7009` |
+| `limitless` | Limitless | plugin | experimental | canary | `kvnloo/limitless` | `dc8e8abfb437` |
 | `memento` | Memento | memory | idea | shadow | `kvnloo/Memento` | `513a80c2ba15` |
 | `oh-my-pi` | OMP (Oh My Pi) | runtime | canary | canary | `kvnloo/oh-my-pi` | `d707478d4c5c` |
 | `oss-factory` | oss-factory | research | experimental | canary | `kvnloo/oss-factory` | `5bd64af3c957` |
