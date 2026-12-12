@@ -543,6 +543,7 @@ components:
     name: Limitless
     repo: kvnloo/limitless
     kind: plugin
+    layer: L2P
     status: experimental
     execution: canary
     owner: Personal Intelligence
@@ -581,7 +582,12 @@ components:
              decision windows, cron window provider, cron job specs, sender probe, FIT ride import,
              verdict.json (limitless.verdict.v0: read-only wellbeing and mode; hard authority, approval and secret bypass)]
       not_here: [wearable/phone data collection, message transport, host cron scheduler, harness runtime,
-                attention.json schema and path (glide; limitless only discovers it)]
+                attention.json schema and path (glide; limitless only discovers it),
+                "consent records and collection (noop or a registered source adapter)",
+                "Flow PID math and N-of-1 timing experiments (flow-director; limitless only consumes them)",
+                "personal experiment ledger and paired analysis (flow-director, Metron)",
+                "literature retrieval and clinical evidence (stoa); limitless makes no clinical claims"]
+    boundary_test: "Can this change label personal state or gate a message without collecting, transporting or evaluating an intervention?"
     onboard:
       gate: generic
       requires: {tools: ["git", "python>=3.9"]}
@@ -1037,6 +1043,7 @@ components:
     name: flow-director
     repo: kvnloo/flow-director
     kind: measurement
+    layer: L2S
     status: experimental
     execution: canary
     owner: Measurement
@@ -1045,7 +1052,7 @@ components:
     required: false
     profiles: []
     depends_on: []
-    integrates_with: [limitless, flow]
+    integrates_with: [limitless, flow, stoa, open-healthspan]
     provides: []
     consumes: []
     install:
@@ -1054,8 +1061,205 @@ components:
       ref: 210f130ea767b788505639777b47d8d325ee6221
       command: echo 'Private repo; not installable from this registry.'
     boundaries:
-      owns: ["Flow PID math (15% error target)", "Slingshot Overload-to-Release N-of-1 timing (Thompson sampling, ledger)", "timing telemetry kernel; reusable by limitless"]
-      not_here: ["wellbeing holds, modes and send gating (limitless)", "OS prediction and routine mining (flow)", "attention.json (glide)"]
+      owns: ["Flow PID math (15% error target)", "Slingshot Overload-to-Release N-of-1 timing (Thompson sampling, ledger)", "timing telemetry kernel; reusable by limitless",
+             "flow_director.metron: zero-tool deterministic bridge between limitless labels, stoa evidence cards and open-healthspan bands over the closed research-wires JSON contracts",
+             "Metron bounded N-of-1 ABAB protocols, proposal-only local assignments, adherence records and paired outcome analysis",
+             "outbound stoa queries built from the reviewed topic vocabulary only (no free text, no personal state)"]
+      not_here: ["wellbeing holds, modes and send gating (limitless)", "OS prediction and routine mining (flow)", "attention.json (glide)",
+                 "consent records and collection (noop)", "public evidence retrieval and citation verification (stoa)",
+                 "personal policy and decision receipts (z0intelligence)", "public study publication (z0evals)"]
+    boundary_test: "Can the study run locally from typed labels and evidence cards without sending messages or acquiring raw health data?"
+    onboard:
+      gate: generic
+      steps: []
+
+  stoa:
+    name: Stoa
+    repo: kvnloo/stoa
+    kind: research
+    layer: L2S
+    status: idea
+    execution: shadow
+    owner: Research
+    summary: >
+      Public-only evidence engine: public literature retrieval, source provenance, citation verification and deterministic claim-support checks. Standalone CLI first, with a thin Hermes shim. Repo not created yet; ownership is reserved here until it is.
+    required: false
+    profiles: []
+    depends_on: []
+    integrates_with: [frontier-kb, flow-director, limitless]
+    provides: []
+    consumes: []
+    install:
+      command: echo 'Not yet published; boundary reserved here.'
+    boundaries:
+      owns: ["public web and literature retrieval", "public evidence ranking and source provenance", "citation verification and claim-support classification (deterministic verifier)", "public evidence-card serialization (stoa.evidence.v1)", "standalone CLI plus optional MCP and Hermes adapters"]
+      not_here: ["durable external research memory (frontier-kb)", "personal evidence and wellbeing labels (limitless)", "N-of-1 assignment and outcome analysis (flow-director, Metron)", "provider allocation policy (kerdoios)", "benchmark search and locked splits (evolution-lab)", "published evaluation artifacts (z0evals)", "anything that reads or models personal health data"]
+    boundary_test: "Can this feature operate on public inputs alone without identifying or modeling Kevin?"
+    onboard:
+      gate: generic
+      steps: []
+  open-healthspan:
+    name: Open Healthspan
+    repo: kvnloo/open-healthspan
+    kind: interface
+    layer: L2S
+    status: experimental
+    execution: shadow
+    owner: Interface
+    summary: >
+      Opt-in public longevity leaderboard. Shares only obfuscated weekly plan-completion bands (ohs1 payload); no health data leaves the device.
+    required: false
+    profiles: []
+    depends_on: []
+    integrates_with: [limitless, flow-director]
+    provides: []
+    consumes: []
+    install:
+      clone: https://github.com/kvnloo/open-healthspan.git
+      branch: main
+      ref: 8f192f40ddee3657eb76f52c6f0a0f8612cb1e8e
+      command: echo 'Boundary entry only; install from the repo README.'
+    boundaries:
+      owns: ["opt-in public protocol and ohs1 payload", "coarse weekly plan-completion bands", "pseudonymous board"]
+      not_here: ["raw evidence and state labels (limitless)", "personal experiments and habit-week logic (flow-director, Metron)", "consent and collection (noop)", "any raw telemetry"]
+    boundary_test: "Can this feature run on coarse bands alone, without raw telemetry or personal experiment state?"
+    onboard:
+      gate: generic
+      steps: []
+  noop:
+    name: NOOP health platform
+    repo: kvnloo/noop-health-platform
+    kind: interface
+    layer: L2S
+    status: idea
+    execution: shadow
+    owner: Interface
+    summary: >
+      Consent and collection platform for personal health data (ABAB state, analytics, plugin spec). Currently a local tree with no git remote; ownership is reserved here so other components can name it as the consent owner.
+    required: false
+    profiles: []
+    depends_on: []
+    integrates_with: [limitless, flow-director]
+    provides: []
+    consumes: []
+    install:
+      command: echo 'Private repo; not installable from this registry.'
+    boundaries:
+      owns: ["consent records", "collection through registered source adapters", "personal health data stores"]
+      not_here: ["state labels and interruption gating (limitless)", "Flow PID math and N-of-1 analysis (flow-director, Metron)", "public evidence retrieval (stoa)", "public sharing (open-healthspan)", "Hermes plugin distribution (hermes-agent)"]
+    boundary_test: "Does this change decide who may collect or hold personal health data, rather than label, analyse or publish it?"
+    onboard:
+      gate: generic
+      steps: []
+  cairn-engine:
+    name: Cairn engine
+    repo: kvnloo/cairn-engine
+    kind: research
+    layer: L2S
+    status: experimental
+    execution: shadow
+    owner: Research
+    summary: >
+      Private discovery engine with an allowlisted one-way manifest to the shared science handoff.
+    required: false
+    profiles: []
+    depends_on: []
+    integrates_with: [sci-fi]
+    provides: []
+    consumes: []
+    install:
+      clone: https://github.com/kvnloo/cairn-engine.git
+      branch: main
+      ref: b730509b16ebb1d919f32533c9b9d75e04e8f6f4
+      command: echo 'Private repo; not installable from this registry.'
+    boundaries:
+      owns: ["private discovery engine", "allowlisted one-way manifest"]
+      not_here: ["shared science handoff and downstream snapshots (sci-fi)", "personal experiments (flow-director, Metron)"]
+    boundary_test: "Is this the private discovery engine itself, rather than the shared handoff?"
+    onboard:
+      gate: generic
+      steps: []
+  sci-fi:
+    name: sci-fi
+    repo: kvnloo/sci-fi
+    kind: research
+    layer: L2S
+    status: experimental
+    execution: shadow
+    owner: Research
+    summary: >
+      Shared science coordination and downstream snapshots of cairn-engine output.
+    required: false
+    profiles: []
+    depends_on: []
+    integrates_with: [cairn-engine]
+    provides: []
+    consumes: []
+    install:
+      clone: https://github.com/kvnloo/sci-fi.git
+      branch: main
+      ref: d6c9a162a1465557990980d800eeb2f8c9c0b5e8
+      command: echo 'Private repo; not installable from this registry.'
+    boundaries:
+      owns: ["shared science coordination", "downstream snapshots"]
+      not_here: ["canonical discovery engine (cairn-engine)"]
+    boundary_test: "Is this coordination or a snapshot, not the canonical engine?"
+    onboard:
+      gate: generic
+      steps: []
+  hermes-agent:
+    name: Hermes Agent
+    repo: NousResearch/hermes-agent
+    kind: runtime
+    layer: L1
+    status: stable
+    execution: live
+    owner: Runtime
+    summary: >
+      Upstream agent runtime: plugin lifecycle, turn scope, hooks, tool distribution, approvals and scheduling primitives.
+    required: false
+    profiles: []
+    depends_on: []
+    integrates_with: [limitless, stoa, flow-director]
+    provides: []
+    consumes: []
+    install:
+      clone: https://github.com/NousResearch/hermes-agent.git
+      branch: main
+      ref: bebda65f463ba881ae09d5a7445a2ef803ad9cc9
+      command: echo 'Boundary entry only; install from the repo README.'
+    boundaries:
+      owns: ["plugin lifecycle and distribution", "turn scope and hooks", "tool distribution", "approval and scheduling primitives"]
+      not_here: ["wellbeing policy (limitless)", "literature product (stoa)", "personal experiments (flow-director, Metron)", "consent (noop)"]
+    boundary_test: "Is this generic runtime plumbing that works with no health plugin installed?"
+    onboard:
+      gate: generic
+      steps: []
+  home:
+    name: home
+    repo: kvnloo/home
+    kind: interface
+    layer: L5
+    status: experimental
+    execution: live
+    owner: Interface
+    summary: >
+      Private host entry point: repo discovery, host entry points, deploy pointers and migration tombstones.
+    required: false
+    profiles: []
+    depends_on: []
+    integrates_with: []
+    provides: []
+    consumes: []
+    install:
+      clone: https://github.com/kvnloo/home.git
+      branch: main
+      ref: 4a12c4299e1910dfaafdd5a0ce27c95cad92ee0d
+      command: echo 'Private repo; not installable from this registry.'
+    boundaries:
+      owns: ["repo discovery and host entry points", "deploy pointers", "migration tombstones"]
+      not_here: ["component ownership registry (z0)", "contribution plans (oss-factory)", "research engines (stoa, cairn-engine)"]
+    boundary_test: "Is this a pointer or tombstone rather than an owned capability?"
     onboard:
       gate: generic
       steps: []

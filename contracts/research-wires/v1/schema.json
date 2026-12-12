@@ -1,0 +1,312 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:z0:research-wires:v1",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/publicEvidence"
+    },
+    {
+      "$ref": "#/$defs/publicQuery"
+    },
+    {
+      "$ref": "#/$defs/stateLabels"
+    },
+    {
+      "$ref": "#/$defs/assignment"
+    }
+  ],
+  "$defs": {
+    "topic": {
+      "type": "string",
+      "enum": [
+        "attention_restoration",
+        "task_switching",
+        "work_break_timing",
+        "notification_interruption",
+        "deep_work_environment"
+      ]
+    },
+    "label": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "modality",
+        "age_h",
+        "evidence_grade"
+      ],
+      "properties": {
+        "value": {
+          "enum": [
+            "low",
+            "usual",
+            "high",
+            null
+          ]
+        },
+        "modality": {
+          "enum": [
+            "measured",
+            "imported",
+            "proxy",
+            "self_report",
+            "messages"
+          ]
+        },
+        "age_h": {
+          "type": "number",
+          "minimum": 0
+        },
+        "evidence_grade": {
+          "enum": [
+            "machine_observed",
+            "self_reported",
+            "derived",
+            "unknown"
+          ]
+        },
+        "reason": {
+          "enum": [
+            "unavailable",
+            "stale",
+            "declined",
+            "insufficient_evidence"
+          ]
+        }
+      },
+      "if": {
+        "properties": {
+          "value": {
+            "type": "null"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "reason"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "reason"
+          ]
+        }
+      }
+    },
+    "publicEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "contract",
+        "sensitivity",
+        "topic",
+        "source",
+        "source_id",
+        "claim_code",
+        "support",
+        "citation_verified",
+        "content_sha256"
+      ],
+      "properties": {
+        "contract": {
+          "const": "stoa.evidence.v1"
+        },
+        "sensitivity": {
+          "const": "public"
+        },
+        "topic": {
+          "$ref": "#/$defs/topic"
+        },
+        "source": {
+          "enum": [
+            "pubmed",
+            "openalex",
+            "europepmc"
+          ]
+        },
+        "source_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._:-]{1,64}$"
+        },
+        "claim_code": {
+          "enum": [
+            "break_timing",
+            "interruption_cost",
+            "task_resumption",
+            "environmental_distraction"
+          ]
+        },
+        "support": {
+          "enum": [
+            "supports",
+            "contradicts",
+            "mixed",
+            "insufficient"
+          ]
+        },
+        "citation_verified": {
+          "const": true
+        },
+        "content_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "publicQuery": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "contract",
+        "sensitivity",
+        "topic",
+        "scope"
+      ],
+      "properties": {
+        "contract": {
+          "const": "stoa.query.v1"
+        },
+        "sensitivity": {
+          "const": "public"
+        },
+        "topic": {
+          "$ref": "#/$defs/topic"
+        },
+        "scope": {
+          "const": "general_population"
+        }
+      }
+    },
+    "stateLabels": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "contract",
+        "sensitivity",
+        "observation_id",
+        "readiness",
+        "attention",
+        "sleep_context"
+      ],
+      "properties": {
+        "contract": {
+          "const": "limitless.labels.v1"
+        },
+        "sensitivity": {
+          "const": "restricted"
+        },
+        "observation_id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{32}$"
+        },
+        "readiness": {
+          "$ref": "#/$defs/label"
+        },
+        "attention": {
+          "$ref": "#/$defs/label"
+        },
+        "sleep_context": {
+          "$ref": "#/$defs/label"
+        }
+      }
+    },
+    "assignment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "contract",
+        "sensitivity",
+        "study_id",
+        "design",
+        "min_pairs",
+        "pair_index",
+        "phase",
+        "condition",
+        "intervention",
+        "authority",
+        "requires_consent"
+      ],
+      "properties": {
+        "contract": {
+          "const": "metron.assignment.v1"
+        },
+        "sensitivity": {
+          "const": "restricted"
+        },
+        "study_id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{32}$"
+        },
+        "design": {
+          "const": "ABAB"
+        },
+        "min_pairs": {
+          "type": "integer",
+          "minimum": 6
+        },
+        "pair_index": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "phase": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4
+        },
+        "condition": {
+          "enum": [
+            "A",
+            "B"
+          ]
+        },
+        "intervention": {
+          "enum": [
+            "usual_routine",
+            "protected_focus_window"
+          ]
+        },
+        "authority": {
+          "const": "proposal_only"
+        },
+        "requires_consent": {
+          "const": true
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "phase": {
+                "enum": [
+                  1,
+                  3
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "condition": {
+                "const": "A"
+              },
+              "intervention": {
+                "const": "usual_routine"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "condition": {
+                "const": "B"
+              },
+              "intervention": {
+                "const": "protected_focus_window"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

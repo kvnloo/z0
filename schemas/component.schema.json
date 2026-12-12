@@ -11,6 +11,8 @@
     "kind": { "type": "string" },
     "status": { "type": "string" },
     "execution": { "type": "string" },
+    "layer": { "enum": ["L1", "L2P", "L2S", "L3", "L4", "L5"], "description": "Architectural placement only; not privacy, maturity or visibility." },
+    "boundary_test": { "type": "string", "description": "One yes/no question deciding whether a change belongs in this component." },
     "summary": { "type": "string" },
     "onboard": {
       "type": "object",

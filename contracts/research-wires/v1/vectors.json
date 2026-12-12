@@ -1,0 +1,1275 @@
+{
+ "$comment": "Golden vectors for urn:z0:research-wires:v1. Every implementation must agree on `valid` for every row. `contract` is the contract the message is claimed to be (null: not claimed).",
+ "schema_id": "urn:z0:research-wires:v1",
+ "vectors": [
+  {
+   "name": "query ok",
+   "contract": "stoa.query.v1",
+   "valid": true,
+   "message": {
+    "contract": "stoa.query.v1",
+    "sensitivity": "public",
+    "topic": "task_switching",
+    "scope": "general_population"
+   }
+  },
+  {
+   "name": "query topic attention_restoration",
+   "contract": "stoa.query.v1",
+   "valid": true,
+   "message": {
+    "contract": "stoa.query.v1",
+    "sensitivity": "public",
+    "topic": "attention_restoration",
+    "scope": "general_population"
+   }
+  },
+  {
+   "name": "query topic task_switching",
+   "contract": "stoa.query.v1",
+   "valid": true,
+   "message": {
+    "contract": "stoa.query.v1",
+    "sensitivity": "public",
+    "topic": "task_switching",
+    "scope": "general_population"
+   }
+  },
+  {
+   "name": "query topic work_break_timing",
+   "contract": "stoa.query.v1",
+   "valid": true,
+   "message": {
+    "contract": "stoa.query.v1",
+    "sensitivity": "public",
+    "topic": "work_break_timing",
+    "scope": "general_population"
+   }
+  },
+  {
+   "name": "query topic notification_interruption",
+   "contract": "stoa.query.v1",
+   "valid": true,
+   "message": {
+    "contract": "stoa.query.v1",
+    "sensitivity": "public",
+    "topic": "notification_interruption",
+    "scope": "general_population"
+   }
+  },
+  {
+   "name": "query topic deep_work_environment",
+   "contract": "stoa.query.v1",
+   "valid": true,
+   "message": {
+    "contract": "stoa.query.v1",
+    "sensitivity": "public",
+    "topic": "deep_work_environment",
+    "scope": "general_population"
+   }
+  },
+  {
+   "name": "query free-text topic",
+   "contract": "stoa.query.v1",
+   "valid": false,
+   "message": {
+    "contract": "stoa.query.v1",
+    "sensitivity": "public",
+    "topic": "my migraine after standup",
+    "scope": "general_population"
+   }
+  },
+  {
+   "name": "query unknown topic",
+   "contract": "stoa.query.v1",
+   "valid": false,
+   "message": {
+    "contract": "stoa.query.v1",
+    "sensitivity": "public",
+    "topic": "sleep_apnea",
+    "scope": "general_population"
+   }
+  },
+  {
+   "name": "query scope personal",
+   "contract": "stoa.query.v1",
+   "valid": false,
+   "message": {
+    "contract": "stoa.query.v1",
+    "sensitivity": "public",
+    "topic": "task_switching",
+    "scope": "personal"
+   }
+  },
+  {
+   "name": "query sensitivity restricted",
+   "contract": "stoa.query.v1",
+   "valid": false,
+   "message": {
+    "contract": "stoa.query.v1",
+    "sensitivity": "restricted",
+    "topic": "task_switching",
+    "scope": "general_population"
+   }
+  },
+  {
+   "name": "query forbidden field age",
+   "contract": "stoa.query.v1",
+   "valid": false,
+   "message": {
+    "contract": "stoa.query.v1",
+    "sensitivity": "public",
+    "topic": "task_switching",
+    "scope": "general_population",
+    "age": 41
+   }
+  },
+  {
+   "name": "query forbidden field timestamp",
+   "contract": "stoa.query.v1",
+   "valid": false,
+   "message": {
+    "contract": "stoa.query.v1",
+    "sensitivity": "public",
+    "topic": "task_switching",
+    "scope": "general_population",
+    "timestamp": "2026-12-12T18:00:00Z"
+   }
+  },
+  {
+   "name": "query forbidden field user_id",
+   "contract": "stoa.query.v1",
+   "valid": false,
+   "message": {
+    "contract": "stoa.query.v1",
+    "sensitivity": "public",
+    "topic": "task_switching",
+    "scope": "general_population",
+    "user_id": "kvn"
+   }
+  },
+  {
+   "name": "query forbidden field note",
+   "contract": "stoa.query.v1",
+   "valid": false,
+   "message": {
+    "contract": "stoa.query.v1",
+    "sensitivity": "public",
+    "topic": "task_switching",
+    "scope": "general_population",
+    "note": "free text"
+   }
+  },
+  {
+   "name": "query missing scope",
+   "contract": "stoa.query.v1",
+   "valid": false,
+   "message": {
+    "contract": "stoa.query.v1",
+    "sensitivity": "public",
+    "topic": "task_switching"
+   }
+  },
+  {
+   "name": "evidence ok",
+   "contract": "stoa.evidence.v1",
+   "valid": true,
+   "message": {
+    "contract": "stoa.evidence.v1",
+    "sensitivity": "public",
+    "topic": "work_break_timing",
+    "source": "pubmed",
+    "source_id": "PMID:12345678",
+    "claim_code": "break_timing",
+    "support": "mixed",
+    "citation_verified": true,
+    "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   }
+  },
+  {
+   "name": "evidence source openalex",
+   "contract": "stoa.evidence.v1",
+   "valid": true,
+   "message": {
+    "contract": "stoa.evidence.v1",
+    "sensitivity": "public",
+    "topic": "work_break_timing",
+    "source": "openalex",
+    "source_id": "PMID:12345678",
+    "claim_code": "break_timing",
+    "support": "mixed",
+    "citation_verified": true,
+    "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   }
+  },
+  {
+   "name": "evidence source europepmc",
+   "contract": "stoa.evidence.v1",
+   "valid": true,
+   "message": {
+    "contract": "stoa.evidence.v1",
+    "sensitivity": "public",
+    "topic": "work_break_timing",
+    "source": "europepmc",
+    "source_id": "PMID:12345678",
+    "claim_code": "break_timing",
+    "support": "mixed",
+    "citation_verified": true,
+    "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   }
+  },
+  {
+   "name": "evidence unknown source",
+   "contract": "stoa.evidence.v1",
+   "valid": false,
+   "message": {
+    "contract": "stoa.evidence.v1",
+    "sensitivity": "public",
+    "topic": "work_break_timing",
+    "source": "clinicaltrials",
+    "source_id": "PMID:12345678",
+    "claim_code": "break_timing",
+    "support": "mixed",
+    "citation_verified": true,
+    "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   }
+  },
+  {
+   "name": "evidence source id with space",
+   "contract": "stoa.evidence.v1",
+   "valid": false,
+   "message": {
+    "contract": "stoa.evidence.v1",
+    "sensitivity": "public",
+    "topic": "work_break_timing",
+    "source": "pubmed",
+    "source_id": "PMID 1",
+    "claim_code": "break_timing",
+    "support": "mixed",
+    "citation_verified": true,
+    "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   }
+  },
+  {
+   "name": "evidence source id too long",
+   "contract": "stoa.evidence.v1",
+   "valid": false,
+   "message": {
+    "contract": "stoa.evidence.v1",
+    "sensitivity": "public",
+    "topic": "work_break_timing",
+    "source": "pubmed",
+    "source_id": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "claim_code": "break_timing",
+    "support": "mixed",
+    "citation_verified": true,
+    "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   }
+  },
+  {
+   "name": "evidence unverified citation",
+   "contract": "stoa.evidence.v1",
+   "valid": false,
+   "message": {
+    "contract": "stoa.evidence.v1",
+    "sensitivity": "public",
+    "topic": "work_break_timing",
+    "source": "pubmed",
+    "source_id": "PMID:12345678",
+    "claim_code": "break_timing",
+    "support": "mixed",
+    "citation_verified": false,
+    "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   }
+  },
+  {
+   "name": "evidence citation_verified string",
+   "contract": "stoa.evidence.v1",
+   "valid": false,
+   "message": {
+    "contract": "stoa.evidence.v1",
+    "sensitivity": "public",
+    "topic": "work_break_timing",
+    "source": "pubmed",
+    "source_id": "PMID:12345678",
+    "claim_code": "break_timing",
+    "support": "mixed",
+    "citation_verified": "true",
+    "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   }
+  },
+  {
+   "name": "evidence bad digest",
+   "contract": "stoa.evidence.v1",
+   "valid": false,
+   "message": {
+    "contract": "stoa.evidence.v1",
+    "sensitivity": "public",
+    "topic": "work_break_timing",
+    "source": "pubmed",
+    "source_id": "PMID:12345678",
+    "claim_code": "break_timing",
+    "support": "mixed",
+    "citation_verified": true,
+    "content_sha256": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+   }
+  },
+  {
+   "name": "evidence unknown claim code",
+   "contract": "stoa.evidence.v1",
+   "valid": false,
+   "message": {
+    "contract": "stoa.evidence.v1",
+    "sensitivity": "public",
+    "topic": "work_break_timing",
+    "source": "pubmed",
+    "source_id": "PMID:12345678",
+    "claim_code": "treats_adhd",
+    "support": "mixed",
+    "citation_verified": true,
+    "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   }
+  },
+  {
+   "name": "evidence unknown support",
+   "contract": "stoa.evidence.v1",
+   "valid": false,
+   "message": {
+    "contract": "stoa.evidence.v1",
+    "sensitivity": "public",
+    "topic": "work_break_timing",
+    "source": "pubmed",
+    "source_id": "PMID:12345678",
+    "claim_code": "break_timing",
+    "support": "proves",
+    "citation_verified": true,
+    "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   }
+  },
+  {
+   "name": "evidence extra excerpt",
+   "contract": "stoa.evidence.v1",
+   "valid": false,
+   "message": {
+    "contract": "stoa.evidence.v1",
+    "sensitivity": "public",
+    "topic": "work_break_timing",
+    "source": "pubmed",
+    "source_id": "PMID:12345678",
+    "claim_code": "break_timing",
+    "support": "mixed",
+    "citation_verified": true,
+    "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "excerpt": "abstract text"
+   }
+  },
+  {
+   "name": "evidence sensitivity personal",
+   "contract": "stoa.evidence.v1",
+   "valid": false,
+   "message": {
+    "contract": "stoa.evidence.v1",
+    "sensitivity": "personal",
+    "topic": "work_break_timing",
+    "source": "pubmed",
+    "source_id": "PMID:12345678",
+    "claim_code": "break_timing",
+    "support": "mixed",
+    "citation_verified": true,
+    "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   }
+  },
+  {
+   "name": "labels ok",
+   "contract": "limitless.labels.v1",
+   "valid": true,
+   "message": {
+    "contract": "limitless.labels.v1",
+    "sensitivity": "restricted",
+    "observation_id": "0123456789abcdef0123456789abcdef",
+    "readiness": {
+     "value": "usual",
+     "modality": "measured",
+     "age_h": 3.5,
+     "evidence_grade": "machine_observed"
+    },
+    "attention": {
+     "value": "high",
+     "modality": "proxy",
+     "age_h": 3.5,
+     "evidence_grade": "derived"
+    },
+    "sleep_context": {
+     "value": null,
+     "modality": "imported",
+     "age_h": 40,
+     "evidence_grade": "unknown",
+     "reason": "stale"
+    }
+   }
+  },
+  {
+   "name": "labels all null with reasons",
+   "contract": "limitless.labels.v1",
+   "valid": true,
+   "message": {
+    "contract": "limitless.labels.v1",
+    "sensitivity": "restricted",
+    "observation_id": "0123456789abcdef0123456789abcdef",
+    "readiness": {
+     "value": null,
+     "modality": "measured",
+     "age_h": 3.5,
+     "evidence_grade": "unknown",
+     "reason": "unavailable"
+    },
+    "attention": {
+     "value": null,
+     "modality": "measured",
+     "age_h": 3.5,
+     "evidence_grade": "unknown",
+     "reason": "declined"
+    },
+    "sleep_context": {
+     "value": null,
+     "modality": "measured",
+     "age_h": 3.5,
+     "evidence_grade": "unknown",
+     "reason": "insufficient_evidence"
+    }
+   }
+  },
+  {
+   "name": "labels null without reason",
+   "contract": "limitless.labels.v1",
+   "valid": false,
+   "message": {
+    "contract": "limitless.labels.v1",
+    "sensitivity": "restricted",
+    "observation_id": "0123456789abcdef0123456789abcdef",
+    "readiness": {
+     "value": null,
+     "modality": "measured",
+     "age_h": 3.5,
+     "evidence_grade": "machine_observed"
+    },
+    "attention": {
+     "value": "high",
+     "modality": "proxy",
+     "age_h": 3.5,
+     "evidence_grade": "derived"
+    },
+    "sleep_context": {
+     "value": null,
+     "modality": "imported",
+     "age_h": 40,
+     "evidence_grade": "unknown",
+     "reason": "stale"
+    }
+   }
+  },
+  {
+   "name": "labels value with reason",
+   "contract": "limitless.labels.v1",
+   "valid": false,
+   "message": {
+    "contract": "limitless.labels.v1",
+    "sensitivity": "restricted",
+    "observation_id": "0123456789abcdef0123456789abcdef",
+    "readiness": {
+     "value": "usual",
+     "modality": "measured",
+     "age_h": 3.5,
+     "evidence_grade": "machine_observed",
+     "reason": "stale"
+    },
+    "attention": {
+     "value": "high",
+     "modality": "proxy",
+     "age_h": 3.5,
+     "evidence_grade": "derived"
+    },
+    "sleep_context": {
+     "value": null,
+     "modality": "imported",
+     "age_h": 40,
+     "evidence_grade": "unknown",
+     "reason": "stale"
+    }
+   }
+  },
+  {
+   "name": "labels unknown reason",
+   "contract": "limitless.labels.v1",
+   "valid": false,
+   "message": {
+    "contract": "limitless.labels.v1",
+    "sensitivity": "restricted",
+    "observation_id": "0123456789abcdef0123456789abcdef",
+    "readiness": {
+     "value": "usual",
+     "modality": "measured",
+     "age_h": 3.5,
+     "evidence_grade": "machine_observed"
+    },
+    "attention": {
+     "value": "high",
+     "modality": "proxy",
+     "age_h": 3.5,
+     "evidence_grade": "derived"
+    },
+    "sleep_context": {
+     "value": null,
+     "modality": "measured",
+     "age_h": 3.5,
+     "evidence_grade": "machine_observed",
+     "reason": "because"
+    }
+   }
+  },
+  {
+   "name": "labels numeric value",
+   "contract": "limitless.labels.v1",
+   "valid": false,
+   "message": {
+    "contract": "limitless.labels.v1",
+    "sensitivity": "restricted",
+    "observation_id": "0123456789abcdef0123456789abcdef",
+    "readiness": {
+     "value": 72,
+     "modality": "measured",
+     "age_h": 3.5,
+     "evidence_grade": "machine_observed"
+    },
+    "attention": {
+     "value": "high",
+     "modality": "proxy",
+     "age_h": 3.5,
+     "evidence_grade": "derived"
+    },
+    "sleep_context": {
+     "value": null,
+     "modality": "imported",
+     "age_h": 40,
+     "evidence_grade": "unknown",
+     "reason": "stale"
+    }
+   }
+  },
+  {
+   "name": "labels string null",
+   "contract": "limitless.labels.v1",
+   "valid": false,
+   "message": {
+    "contract": "limitless.labels.v1",
+    "sensitivity": "restricted",
+    "observation_id": "0123456789abcdef0123456789abcdef",
+    "readiness": {
+     "value": "null",
+     "modality": "measured",
+     "age_h": 3.5,
+     "evidence_grade": "machine_observed"
+    },
+    "attention": {
+     "value": "high",
+     "modality": "proxy",
+     "age_h": 3.5,
+     "evidence_grade": "derived"
+    },
+    "sleep_context": {
+     "value": null,
+     "modality": "imported",
+     "age_h": 40,
+     "evidence_grade": "unknown",
+     "reason": "stale"
+    }
+   }
+  },
+  {
+   "name": "labels moderate not in wire enum",
+   "contract": "limitless.labels.v1",
+   "valid": false,
+   "message": {
+    "contract": "limitless.labels.v1",
+    "sensitivity": "restricted",
+    "observation_id": "0123456789abcdef0123456789abcdef",
+    "readiness": {
+     "value": "moderate",
+     "modality": "measured",
+     "age_h": 3.5,
+     "evidence_grade": "machine_observed"
+    },
+    "attention": {
+     "value": "high",
+     "modality": "proxy",
+     "age_h": 3.5,
+     "evidence_grade": "derived"
+    },
+    "sleep_context": {
+     "value": null,
+     "modality": "imported",
+     "age_h": 40,
+     "evidence_grade": "unknown",
+     "reason": "stale"
+    }
+   }
+  },
+  {
+   "name": "labels negative age",
+   "contract": "limitless.labels.v1",
+   "valid": false,
+   "message": {
+    "contract": "limitless.labels.v1",
+    "sensitivity": "restricted",
+    "observation_id": "0123456789abcdef0123456789abcdef",
+    "readiness": {
+     "value": "low",
+     "modality": "measured",
+     "age_h": -1,
+     "evidence_grade": "machine_observed"
+    },
+    "attention": {
+     "value": "high",
+     "modality": "proxy",
+     "age_h": 3.5,
+     "evidence_grade": "derived"
+    },
+    "sleep_context": {
+     "value": null,
+     "modality": "imported",
+     "age_h": 40,
+     "evidence_grade": "unknown",
+     "reason": "stale"
+    }
+   }
+  },
+  {
+   "name": "labels bad modality",
+   "contract": "limitless.labels.v1",
+   "valid": false,
+   "message": {
+    "contract": "limitless.labels.v1",
+    "sensitivity": "restricted",
+    "observation_id": "0123456789abcdef0123456789abcdef",
+    "readiness": {
+     "value": "low",
+     "modality": "telepathy",
+     "age_h": 3.5,
+     "evidence_grade": "machine_observed"
+    },
+    "attention": {
+     "value": "high",
+     "modality": "proxy",
+     "age_h": 3.5,
+     "evidence_grade": "derived"
+    },
+    "sleep_context": {
+     "value": null,
+     "modality": "imported",
+     "age_h": 40,
+     "evidence_grade": "unknown",
+     "reason": "stale"
+    }
+   }
+  },
+  {
+   "name": "labels bad evidence grade",
+   "contract": "limitless.labels.v1",
+   "valid": false,
+   "message": {
+    "contract": "limitless.labels.v1",
+    "sensitivity": "restricted",
+    "observation_id": "0123456789abcdef0123456789abcdef",
+    "readiness": {
+     "value": "low",
+     "modality": "measured",
+     "age_h": 3.5,
+     "evidence_grade": "T0"
+    },
+    "attention": {
+     "value": "high",
+     "modality": "proxy",
+     "age_h": 3.5,
+     "evidence_grade": "derived"
+    },
+    "sleep_context": {
+     "value": null,
+     "modality": "imported",
+     "age_h": 40,
+     "evidence_grade": "unknown",
+     "reason": "stale"
+    }
+   }
+  },
+  {
+   "name": "labels label extra field",
+   "contract": "limitless.labels.v1",
+   "valid": false,
+   "message": {
+    "contract": "limitless.labels.v1",
+    "sensitivity": "restricted",
+    "observation_id": "0123456789abcdef0123456789abcdef",
+    "readiness": {
+     "value": "low",
+     "modality": "measured",
+     "age_h": 3.5,
+     "evidence_grade": "machine_observed",
+     "raw": 61
+    },
+    "attention": {
+     "value": "high",
+     "modality": "proxy",
+     "age_h": 3.5,
+     "evidence_grade": "derived"
+    },
+    "sleep_context": {
+     "value": null,
+     "modality": "imported",
+     "age_h": 40,
+     "evidence_grade": "unknown",
+     "reason": "stale"
+    }
+   }
+  },
+  {
+   "name": "labels observation id uppercase",
+   "contract": "limitless.labels.v1",
+   "valid": false,
+   "message": {
+    "contract": "limitless.labels.v1",
+    "sensitivity": "restricted",
+    "observation_id": "0123456789ABCDEF0123456789ABCDEF",
+    "readiness": {
+     "value": "usual",
+     "modality": "measured",
+     "age_h": 3.5,
+     "evidence_grade": "machine_observed"
+    },
+    "attention": {
+     "value": "high",
+     "modality": "proxy",
+     "age_h": 3.5,
+     "evidence_grade": "derived"
+    },
+    "sleep_context": {
+     "value": null,
+     "modality": "imported",
+     "age_h": 40,
+     "evidence_grade": "unknown",
+     "reason": "stale"
+    }
+   }
+  },
+  {
+   "name": "labels observation id short",
+   "contract": "limitless.labels.v1",
+   "valid": false,
+   "message": {
+    "contract": "limitless.labels.v1",
+    "sensitivity": "restricted",
+    "observation_id": "abc",
+    "readiness": {
+     "value": "usual",
+     "modality": "measured",
+     "age_h": 3.5,
+     "evidence_grade": "machine_observed"
+    },
+    "attention": {
+     "value": "high",
+     "modality": "proxy",
+     "age_h": 3.5,
+     "evidence_grade": "derived"
+    },
+    "sleep_context": {
+     "value": null,
+     "modality": "imported",
+     "age_h": 40,
+     "evidence_grade": "unknown",
+     "reason": "stale"
+    }
+   }
+  },
+  {
+   "name": "labels sensitivity public",
+   "contract": "limitless.labels.v1",
+   "valid": false,
+   "message": {
+    "contract": "limitless.labels.v1",
+    "sensitivity": "public",
+    "observation_id": "0123456789abcdef0123456789abcdef",
+    "readiness": {
+     "value": "usual",
+     "modality": "measured",
+     "age_h": 3.5,
+     "evidence_grade": "machine_observed"
+    },
+    "attention": {
+     "value": "high",
+     "modality": "proxy",
+     "age_h": 3.5,
+     "evidence_grade": "derived"
+    },
+    "sleep_context": {
+     "value": null,
+     "modality": "imported",
+     "age_h": 40,
+     "evidence_grade": "unknown",
+     "reason": "stale"
+    }
+   }
+  },
+  {
+   "name": "labels missing sleep_context",
+   "contract": "limitless.labels.v1",
+   "valid": false,
+   "message": {
+    "contract": "limitless.labels.v1",
+    "sensitivity": "restricted",
+    "observation_id": "0123456789abcdef0123456789abcdef",
+    "readiness": {
+     "value": "usual",
+     "modality": "measured",
+     "age_h": 3.5,
+     "evidence_grade": "machine_observed"
+    },
+    "attention": {
+     "value": "high",
+     "modality": "proxy",
+     "age_h": 3.5,
+     "evidence_grade": "derived"
+    }
+   }
+  },
+  {
+   "name": "labels extra raw heart rate",
+   "contract": "limitless.labels.v1",
+   "valid": false,
+   "message": {
+    "contract": "limitless.labels.v1",
+    "sensitivity": "restricted",
+    "observation_id": "0123456789abcdef0123456789abcdef",
+    "readiness": {
+     "value": "usual",
+     "modality": "measured",
+     "age_h": 3.5,
+     "evidence_grade": "machine_observed"
+    },
+    "attention": {
+     "value": "high",
+     "modality": "proxy",
+     "age_h": 3.5,
+     "evidence_grade": "derived"
+    },
+    "sleep_context": {
+     "value": null,
+     "modality": "imported",
+     "age_h": 40,
+     "evidence_grade": "unknown",
+     "reason": "stale"
+    },
+    "heart_rate": 58
+   }
+  },
+  {
+   "name": "assignment phase 1",
+   "contract": "metron.assignment.v1",
+   "valid": true,
+   "message": {
+    "contract": "metron.assignment.v1",
+    "sensitivity": "restricted",
+    "study_id": "fedcba9876543210fedcba9876543210",
+    "design": "ABAB",
+    "min_pairs": 6,
+    "pair_index": 1,
+    "phase": 1,
+    "condition": "A",
+    "intervention": "usual_routine",
+    "authority": "proposal_only",
+    "requires_consent": true
+   }
+  },
+  {
+   "name": "assignment phase 2",
+   "contract": "metron.assignment.v1",
+   "valid": true,
+   "message": {
+    "contract": "metron.assignment.v1",
+    "sensitivity": "restricted",
+    "study_id": "fedcba9876543210fedcba9876543210",
+    "design": "ABAB",
+    "min_pairs": 6,
+    "pair_index": 1,
+    "phase": 2,
+    "condition": "B",
+    "intervention": "protected_focus_window",
+    "authority": "proposal_only",
+    "requires_consent": true
+   }
+  },
+  {
+   "name": "assignment phase 3",
+   "contract": "metron.assignment.v1",
+   "valid": true,
+   "message": {
+    "contract": "metron.assignment.v1",
+    "sensitivity": "restricted",
+    "study_id": "fedcba9876543210fedcba9876543210",
+    "design": "ABAB",
+    "min_pairs": 6,
+    "pair_index": 1,
+    "phase": 3,
+    "condition": "A",
+    "intervention": "usual_routine",
+    "authority": "proposal_only",
+    "requires_consent": true
+   }
+  },
+  {
+   "name": "assignment phase 4",
+   "contract": "metron.assignment.v1",
+   "valid": true,
+   "message": {
+    "contract": "metron.assignment.v1",
+    "sensitivity": "restricted",
+    "study_id": "fedcba9876543210fedcba9876543210",
+    "design": "ABAB",
+    "min_pairs": 6,
+    "pair_index": 1,
+    "phase": 4,
+    "condition": "B",
+    "intervention": "protected_focus_window",
+    "authority": "proposal_only",
+    "requires_consent": true
+   }
+  },
+  {
+   "name": "assignment phase 1 as B",
+   "contract": "metron.assignment.v1",
+   "valid": false,
+   "message": {
+    "contract": "metron.assignment.v1",
+    "sensitivity": "restricted",
+    "study_id": "fedcba9876543210fedcba9876543210",
+    "design": "ABAB",
+    "min_pairs": 6,
+    "pair_index": 1,
+    "phase": 1,
+    "condition": "B",
+    "intervention": "protected_focus_window",
+    "authority": "proposal_only",
+    "requires_consent": true
+   }
+  },
+  {
+   "name": "assignment phase 2 as A",
+   "contract": "metron.assignment.v1",
+   "valid": false,
+   "message": {
+    "contract": "metron.assignment.v1",
+    "sensitivity": "restricted",
+    "study_id": "fedcba9876543210fedcba9876543210",
+    "design": "ABAB",
+    "min_pairs": 6,
+    "pair_index": 1,
+    "phase": 2,
+    "condition": "A",
+    "intervention": "usual_routine",
+    "authority": "proposal_only",
+    "requires_consent": true
+   }
+  },
+  {
+   "name": "assignment phase 3 mismatched intervention",
+   "contract": "metron.assignment.v1",
+   "valid": false,
+   "message": {
+    "contract": "metron.assignment.v1",
+    "sensitivity": "restricted",
+    "study_id": "fedcba9876543210fedcba9876543210",
+    "design": "ABAB",
+    "min_pairs": 6,
+    "pair_index": 1,
+    "phase": 3,
+    "condition": "A",
+    "intervention": "protected_focus_window",
+    "authority": "proposal_only",
+    "requires_consent": true
+   }
+  },
+  {
+   "name": "assignment phase 5",
+   "contract": "metron.assignment.v1",
+   "valid": false,
+   "message": {
+    "contract": "metron.assignment.v1",
+    "sensitivity": "restricted",
+    "study_id": "fedcba9876543210fedcba9876543210",
+    "design": "ABAB",
+    "min_pairs": 6,
+    "pair_index": 1,
+    "phase": 5,
+    "condition": "A",
+    "intervention": "usual_routine",
+    "authority": "proposal_only",
+    "requires_consent": true
+   }
+  },
+  {
+   "name": "assignment phase 0",
+   "contract": "metron.assignment.v1",
+   "valid": false,
+   "message": {
+    "contract": "metron.assignment.v1",
+    "sensitivity": "restricted",
+    "study_id": "fedcba9876543210fedcba9876543210",
+    "design": "ABAB",
+    "min_pairs": 6,
+    "pair_index": 1,
+    "phase": 0,
+    "condition": "A",
+    "intervention": "usual_routine",
+    "authority": "proposal_only",
+    "requires_consent": true
+   }
+  },
+  {
+   "name": "assignment phase true",
+   "contract": "metron.assignment.v1",
+   "valid": false,
+   "message": {
+    "contract": "metron.assignment.v1",
+    "sensitivity": "restricted",
+    "study_id": "fedcba9876543210fedcba9876543210",
+    "design": "ABAB",
+    "min_pairs": 6,
+    "pair_index": 1,
+    "phase": true,
+    "condition": "A",
+    "intervention": "usual_routine",
+    "authority": "proposal_only",
+    "requires_consent": true
+   }
+  },
+  {
+   "name": "assignment min_pairs 5",
+   "contract": "metron.assignment.v1",
+   "valid": false,
+   "message": {
+    "contract": "metron.assignment.v1",
+    "sensitivity": "restricted",
+    "study_id": "fedcba9876543210fedcba9876543210",
+    "design": "ABAB",
+    "min_pairs": 5,
+    "pair_index": 1,
+    "phase": 1,
+    "condition": "A",
+    "intervention": "usual_routine",
+    "authority": "proposal_only",
+    "requires_consent": true
+   }
+  },
+  {
+   "name": "assignment min_pairs 12",
+   "contract": "metron.assignment.v1",
+   "valid": true,
+   "message": {
+    "contract": "metron.assignment.v1",
+    "sensitivity": "restricted",
+    "study_id": "fedcba9876543210fedcba9876543210",
+    "design": "ABAB",
+    "min_pairs": 12,
+    "pair_index": 1,
+    "phase": 1,
+    "condition": "A",
+    "intervention": "usual_routine",
+    "authority": "proposal_only",
+    "requires_consent": true
+   }
+  },
+  {
+   "name": "assignment pair_index 0",
+   "contract": "metron.assignment.v1",
+   "valid": false,
+   "message": {
+    "contract": "metron.assignment.v1",
+    "sensitivity": "restricted",
+    "study_id": "fedcba9876543210fedcba9876543210",
+    "design": "ABAB",
+    "min_pairs": 6,
+    "pair_index": 0,
+    "phase": 1,
+    "condition": "A",
+    "intervention": "usual_routine",
+    "authority": "proposal_only",
+    "requires_consent": true
+   }
+  },
+  {
+   "name": "assignment design ABBA",
+   "contract": "metron.assignment.v1",
+   "valid": false,
+   "message": {
+    "contract": "metron.assignment.v1",
+    "sensitivity": "restricted",
+    "study_id": "fedcba9876543210fedcba9876543210",
+    "design": "ABBA",
+    "min_pairs": 6,
+    "pair_index": 1,
+    "phase": 1,
+    "condition": "A",
+    "intervention": "usual_routine",
+    "authority": "proposal_only",
+    "requires_consent": true
+   }
+  },
+  {
+   "name": "assignment authority automatic",
+   "contract": "metron.assignment.v1",
+   "valid": false,
+   "message": {
+    "contract": "metron.assignment.v1",
+    "sensitivity": "restricted",
+    "study_id": "fedcba9876543210fedcba9876543210",
+    "design": "ABAB",
+    "min_pairs": 6,
+    "pair_index": 1,
+    "phase": 1,
+    "condition": "A",
+    "intervention": "usual_routine",
+    "authority": "automatic",
+    "requires_consent": true
+   }
+  },
+  {
+   "name": "assignment consent false",
+   "contract": "metron.assignment.v1",
+   "valid": false,
+   "message": {
+    "contract": "metron.assignment.v1",
+    "sensitivity": "restricted",
+    "study_id": "fedcba9876543210fedcba9876543210",
+    "design": "ABAB",
+    "min_pairs": 6,
+    "pair_index": 1,
+    "phase": 1,
+    "condition": "A",
+    "intervention": "usual_routine",
+    "authority": "proposal_only",
+    "requires_consent": false
+   }
+  },
+  {
+   "name": "assignment medical intervention",
+   "contract": "metron.assignment.v1",
+   "valid": false,
+   "message": {
+    "contract": "metron.assignment.v1",
+    "sensitivity": "restricted",
+    "study_id": "fedcba9876543210fedcba9876543210",
+    "design": "ABAB",
+    "min_pairs": 6,
+    "pair_index": 1,
+    "phase": 2,
+    "condition": "B",
+    "intervention": "melatonin_3mg",
+    "authority": "proposal_only",
+    "requires_consent": true
+   }
+  },
+  {
+   "name": "assignment study id not hex",
+   "contract": "metron.assignment.v1",
+   "valid": false,
+   "message": {
+    "contract": "metron.assignment.v1",
+    "sensitivity": "restricted",
+    "study_id": "kevin-focus-study",
+    "design": "ABAB",
+    "min_pairs": 6,
+    "pair_index": 1,
+    "phase": 1,
+    "condition": "A",
+    "intervention": "usual_routine",
+    "authority": "proposal_only",
+    "requires_consent": true
+   }
+  },
+  {
+   "name": "assignment extra dose",
+   "contract": "metron.assignment.v1",
+   "valid": false,
+   "message": {
+    "contract": "metron.assignment.v1",
+    "sensitivity": "restricted",
+    "study_id": "fedcba9876543210fedcba9876543210",
+    "design": "ABAB",
+    "min_pairs": 6,
+    "pair_index": 1,
+    "phase": 1,
+    "condition": "A",
+    "intervention": "usual_routine",
+    "authority": "proposal_only",
+    "requires_consent": true,
+    "dose": "10mg"
+   }
+  },
+  {
+   "name": "assignment sensitivity public",
+   "contract": "metron.assignment.v1",
+   "valid": false,
+   "message": {
+    "contract": "metron.assignment.v1",
+    "sensitivity": "public",
+    "study_id": "fedcba9876543210fedcba9876543210",
+    "design": "ABAB",
+    "min_pairs": 6,
+    "pair_index": 1,
+    "phase": 1,
+    "condition": "A",
+    "intervention": "usual_routine",
+    "authority": "proposal_only",
+    "requires_consent": true
+   }
+  },
+  {
+   "name": "cross: no contract tag",
+   "contract": null,
+   "valid": false,
+   "message": {
+    "sensitivity": "public",
+    "topic": "task_switching",
+    "scope": "general_population"
+   }
+  },
+  {
+   "name": "cross: unknown contract",
+   "contract": null,
+   "valid": false,
+   "message": {
+    "contract": "stoa.query.v2",
+    "sensitivity": "public",
+    "topic": "task_switching",
+    "scope": "general_population"
+   }
+  },
+  {
+   "name": "cross: not an object",
+   "contract": null,
+   "valid": false,
+   "message": [
+    "stoa.query.v1"
+   ]
+  },
+  {
+   "name": "cross: query body with labels tag",
+   "contract": null,
+   "valid": false,
+   "message": {
+    "contract": "limitless.labels.v1",
+    "sensitivity": "public",
+    "topic": "task_switching",
+    "scope": "general_population"
+   }
+  }
+ ]
+}
