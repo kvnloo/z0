@@ -62,7 +62,7 @@
     }
   ],
   "pin_policy": "pinned",
-  "plan_hash": "0977b2c3cdd8e41a7ec6ff03e13949d09d791866960a1183cbba1544048d7b4e",
+  "plan_hash": "804ad823fd92e00334eac90061e720d86214ab76e49a91782f5e42615f815acd",
   "prepared_path": [
     "$Z0_HOME/bin/links",
     "~/.bun/bin",
@@ -72,7 +72,7 @@
   ],
   "profile": "personal",
   "registry": {
-    "registry/components.yaml": "a2864b7c8e5546713f09c64087dce8ed8982ffdcb5896fa4ed9302b126d07be4",
+    "registry/components.yaml": "35f6720200294e199d274501776a6f80d7bd22fa081d6166f91b4e90bd1a7310",
     "registry/harnesses.yaml": "1c2b9ba37ca974e4aa1ed1f6990561ea303fc7e1f73c0fb4c6cc4802d5b4a7b8",
     "registry/onboarding.yaml": "81fd5227e9ba0d0c90cb7a99fd21a3891bc50c3e46c210913b8af389db65fa7c",
     "registry/profiles.yaml": "8ef0b2b147bf7db252328ee9cfc981a81867bcf6533362621138bee1abd2e6eb",
