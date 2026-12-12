@@ -66,7 +66,7 @@
   "llm": "local",
   "mode": "auto",
   "pin_policy": "pinned",
-  "plan_hash": "99c7beaf0cac1d3c97e89858a61476166b88861c540c3551d6f6605d5e2593c9",
+  "plan_hash": "37418198588c73f0cf37edb1fefe2f96c1342098a2ab1d1126e22a8705c7ebf0",
   "prepared_path": [
     "~/.z0/venv/bin",
     "/usr/bin",
@@ -74,7 +74,7 @@
   ],
   "profile": "core",
   "registry": {
-    "registry/components.yaml": "84393ce9b1ed9f52a8edbf424c25d938fbb2bd55c2867f1becca60884126deaf",
+    "registry/components.yaml": "a2864b7c8e5546713f09c64087dce8ed8982ffdcb5896fa4ed9302b126d07be4",
     "registry/harnesses.yaml": "1c2b9ba37ca974e4aa1ed1f6990561ea303fc7e1f73c0fb4c6cc4802d5b4a7b8",
     "registry/onboarding.yaml": "81fd5227e9ba0d0c90cb7a99fd21a3891bc50c3e46c210913b8af389db65fa7c",
     "registry/profiles.yaml": "8ef0b2b147bf7db252328ee9cfc981a81867bcf6533362621138bee1abd2e6eb",
