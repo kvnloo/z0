@@ -12,6 +12,16 @@ graph TD
   limitless["Limitless"]
   dash["Dash"]
   z0evals["z0evals"]
+  hermes_evd["hermes-evd"]
+  hermes_rsi["hermes-rsi"]
+  glide["Glide"]
+  hermes_idle_compact["hermes-idle-compact"]
+  hermes_privilege_broker["hermes-privilege-broker"]
+  oss_factory["oss-factory"]
+  taste_skill["taste-skill"]
+  z0_phone_controls["z0-phone-controls"]
+  z0live["z0live"]
+  flow_director["flow-director"]
   oh_my_pi -.-> tokenomics
   oh_my_pi -.-> z0intelligence
   oh_my_pi -.-> aodl
@@ -48,3 +58,22 @@ graph TD
   dash -.-> z0intelligence
   z0evals -.-> z0intelligence
   z0evals -.-> tokenomics
+  hermes_evd -.-> z0live
+  hermes_evd -.-> glide
+  hermes_rsi -.-> glide
+  hermes_rsi -.-> hermes_evd
+  glide -.-> z0intelligence
+  glide -.-> limitless
+  glide -.-> hermes_rsi
+  hermes_privilege_broker -.-> hermes_evd
+  hermes_privilege_broker -.-> z0live
+  oss_factory -.-> z0evals
+  z0_phone_controls -.-> z0live
+  z0_phone_controls -.-> limitless
+  z0_phone_controls -.-> dash
+  z0live -.-> z0_phone_controls
+  z0live -.-> hermes_evd
+  z0live -.-> hermes_privilege_broker
+  z0live -.-> dash
+  flow_director -.-> limitless
+  flow_director -.-> flow

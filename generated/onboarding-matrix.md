@@ -7,14 +7,24 @@
 | `dash` | dash | yes | bun>=1.4.3, git, python>=3.10 | 20 | services | 1 | dash-bridge.service (tailnet_ipv4:4747) |
 | `evolution-lab` | generic |  | git, python>=3.10 | 4 | - | - | - |
 | `flow` | generic |  | git, python>=3.10 | 3 | - | 1 | - |
+| `flow-director` | generic |  | - | 0 | - | - | - |
 | `frontier-kb` | generic |  | git | 2 | - | - | - |
+| `glide` | generic |  | - | 0 | - | - | - |
+| `hermes-evd` | generic |  | - | 0 | - | - | - |
+| `hermes-idle-compact` | generic |  | - | 0 | - | - | - |
+| `hermes-privilege-broker` | generic |  | - | 0 | - | - | - |
+| `hermes-rsi` | generic |  | - | 0 | - | - | - |
 | `kerdoios` | generic |  | git, python>=3.10 | 4 | - | - | - |
 | `limitless` | generic |  | git, python>=3.9 | 2 | - | - | - |
 | `memento` | generic |  | - | 0 | - | - | - |
 | `oh-my-pi` | generic | yes | bun>=1.4.3, git | 9 | harness | - | - |
+| `oss-factory` | generic |  | - | 0 | - | - | - |
+| `taste-skill` | generic |  | - | 0 | - | - | - |
 | `tokenomics` | generic | yes | git, python>=3.10, node>=20, npm | 5 | - | - | - |
+| `z0-phone-controls` | generic |  | - | 0 | - | - | - |
 | `z0evals` | generic | yes | git, python>=3.10 | 26 | - | 3 | - |
 | `z0intelligence` | z0int | yes | git, python-window | 19 | harness, models, services | 2 | z0intelligence.service (loopback:11501) |
+| `z0live` | generic |  | - | 0 | - | - | - |
 
 ## Legacy projection (R-sync)
 

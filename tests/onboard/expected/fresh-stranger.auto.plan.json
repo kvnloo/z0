@@ -58,14 +58,14 @@
   "llm": "local",
   "mode": "auto",
   "pin_policy": "pinned",
-  "plan_hash": "61822c25437e112f606abf1747ecfe8bad65465beec30015b8a3daac2a7d3cf1",
+  "plan_hash": "b5a124ee92d3598120d8aa311f09d6b2df840392b7ad95938ea04e8db5d0469c",
   "prepared_path": [
     "/usr/bin",
     "/bin"
   ],
   "profile": "core",
   "registry": {
-    "registry/components.yaml": "a6e52cf7be5a08d2f4d99b09df3d59589295e446262eb8fda74336d7ce1f9e00",
+    "registry/components.yaml": "84393ce9b1ed9f52a8edbf424c25d938fbb2bd55c2867f1becca60884126deaf",
     "registry/harnesses.yaml": "1c2b9ba37ca974e4aa1ed1f6990561ea303fc7e1f73c0fb4c6cc4802d5b4a7b8",
     "registry/onboarding.yaml": "81fd5227e9ba0d0c90cb7a99fd21a3891bc50c3e46c210913b8af389db65fa7c",
     "registry/profiles.yaml": "8ef0b2b147bf7db252328ee9cfc981a81867bcf6533362621138bee1abd2e6eb",
