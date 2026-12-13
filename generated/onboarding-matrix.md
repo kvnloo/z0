@@ -4,21 +4,28 @@
 |-----------|------|-------------|-------|-------|------------|-----------|----------|
 | `agenttrace` | generic |  | git, python>=3.10 | 4 | - | - | - |
 | `aodl` | generic |  | git, python>=3.10 | 4 | - | - | - |
+| `cairn-engine` | generic |  | - | 0 | - | - | - |
 | `dash` | dash | yes | bun>=1.4.3, git, python>=3.10 | 20 | services | 1 | dash-bridge.service (tailnet_ipv4:4747) |
 | `evolution-lab` | generic |  | git, python>=3.10 | 4 | - | - | - |
 | `flow` | generic |  | git, python>=3.10 | 3 | - | 1 | - |
 | `flow-director` | generic |  | - | 0 | - | - | - |
 | `frontier-kb` | generic |  | git | 2 | - | - | - |
 | `glide` | generic |  | - | 0 | - | - | - |
+| `hermes-agent` | generic |  | - | 0 | - | - | - |
 | `hermes-evd` | generic |  | - | 0 | - | - | - |
 | `hermes-idle-compact` | generic |  | - | 0 | - | - | - |
 | `hermes-privilege-broker` | generic |  | - | 0 | - | - | - |
 | `hermes-rsi` | generic |  | - | 0 | - | - | - |
+| `home` | generic |  | - | 0 | - | - | - |
 | `kerdoios` | generic |  | git, python>=3.10 | 4 | - | - | - |
 | `limitless` | generic |  | git, python>=3.9 | 2 | - | - | - |
 | `memento` | generic |  | - | 0 | - | - | - |
+| `noop` | generic |  | - | 0 | - | - | - |
 | `oh-my-pi` | generic | yes | bun>=1.4.3, git | 9 | harness | - | - |
+| `open-healthspan` | generic |  | - | 0 | - | - | - |
 | `oss-factory` | generic |  | - | 0 | - | - | - |
+| `sci-fi` | generic |  | - | 0 | - | - | - |
+| `stoa` | generic |  | - | 0 | - | - | - |
 | `taste-skill` | generic |  | - | 0 | - | - | - |
 | `tokenomics` | generic | yes | git, python>=3.10, node>=20, npm | 5 | - | - | - |
 | `z0-phone-controls` | generic |  | - | 0 | - | - | - |

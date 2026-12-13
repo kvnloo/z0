@@ -22,6 +22,13 @@ graph TD
   z0_phone_controls["z0-phone-controls"]
   z0live["z0live"]
   flow_director["flow-director"]
+  stoa["Stoa"]
+  open_healthspan["Open Healthspan"]
+  noop["NOOP health platform"]
+  cairn_engine["Cairn engine"]
+  sci_fi["sci-fi"]
+  hermes_agent["Hermes Agent"]
+  home["home"]
   oh_my_pi -.-> tokenomics
   oh_my_pi -.-> z0intelligence
   oh_my_pi -.-> aodl
@@ -77,3 +84,17 @@ graph TD
   z0live -.-> dash
   flow_director -.-> limitless
   flow_director -.-> flow
+  flow_director -.-> stoa
+  flow_director -.-> open_healthspan
+  stoa -.-> frontier_kb
+  stoa -.-> flow_director
+  stoa -.-> limitless
+  open_healthspan -.-> limitless
+  open_healthspan -.-> flow_director
+  noop -.-> limitless
+  noop -.-> flow_director
+  cairn_engine -.-> sci_fi
+  sci_fi -.-> cairn_engine
+  hermes_agent -.-> limitless
+  hermes_agent -.-> stoa
+  hermes_agent -.-> flow_director

@@ -1,0 +1,28 @@
+# Unified data classification: three orthogonal axes (z0 owns the vocabulary; each repo
+# keeps its own enforcement). A bare tier value such as T0 is ambiguous across repos and
+# fails registry-check; legacy tiers are only valid inside their own namespace below.
+#
+# Combine sensitivity by taking the most restrictive. Masking, summarising, coarse labels,
+# pseudonyms or a model response never lower it. There is no global T0-to-public mapping.
+
+classification:
+  sensitivity:
+    # least to most restrictive
+    order: [public, personal, restricted, third_party, secret]
+    # values still present in other registry files, pending review; never a valid new value
+    pending_review: [private, inherited]
+  representation: [raw, label, masked]
+  evidence_grade: [machine_observed, self_reported, derived, unknown]
+
+  # legacy tier labels -> new axes. Key is "<namespace>:<legacy label>".
+  legacy:
+    "limitless:T0": {sensitivity: restricted, representation: raw}
+    "limitless:T1": {sensitivity: restricted, representation: label}
+    "limitless:T2": {sensitivity: inherit, representation: masked}
+    "routing:T0": {sensitivity: public}
+    "z0:T0": {sensitivity: public}
+    "z0:T1": {sensitivity: personal}
+    "z0:T2": {sensitivity: restricted}
+    "z0:T3": {sensitivity: third_party}
+    "z0:T4": {sensitivity: secret}
+    "kb:T2": {evidence_grade: machine_observed}
