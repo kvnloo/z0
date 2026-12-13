@@ -22,6 +22,10 @@ graph TD
   z0_phone_controls["z0-phone-controls"]
   z0live["z0live"]
   flow_director["flow-director"]
+  engram["engram"]
+  lfm3_mlx["lfm3-mlx"]
+  octave["octave"]
+  z0_hillclimb["z0-hillclimb"]
   oh_my_pi -.-> tokenomics
   oh_my_pi -.-> z0intelligence
   oh_my_pi -.-> aodl
@@ -77,3 +81,16 @@ graph TD
   z0live -.-> dash
   flow_director -.-> limitless
   flow_director -.-> flow
+  engram -.-> z0intelligence
+  engram -.-> octave
+  engram -.-> lfm3_mlx
+  engram -.-> tokenomics
+  lfm3_mlx -.-> engram
+  lfm3_mlx -.-> octave
+  octave -.-> engram
+  octave -.-> lfm3_mlx
+  octave -.-> evolution_lab
+  z0_hillclimb -.-> engram
+  z0_hillclimb -.-> lfm3_mlx
+  z0_hillclimb -.-> octave
+  z0_hillclimb -.-> z0evals
