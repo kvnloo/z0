@@ -1059,3 +1059,107 @@ components:
     onboard:
       gate: generic
       steps: []
+  engram:
+    name: engram
+    repo: kvnloo/engram
+    kind: memory
+    status: experimental
+    execution: canary
+    owner: Memory
+    summary: >
+      Shared L1 response, hybrid prefix-state, verified-outcome, and cartridge-routed cache plus pure-stdlib inference governance and lease-gated local SLM runtime adapters.
+    required: false
+    profiles: []
+    depends_on: []
+    integrates_with: [z0intelligence, octave, lfm3-mlx, tokenomics]
+    provides: []
+    consumes: []
+    install:
+      clone: https://github.com/kvnloo/engram.git
+      branch: main
+      ref: 3849fe789455e9f6a2e3347b4fcd52ed34d1d3f3
+      command: echo 'Boundary entry only; install from the repo README.'
+    boundaries:
+      owns: ["L1-A/B/C/D local SLM caching and fail-closed cartridge routing", "pure-stdlib deterministic inference governance (engram/govern: gatecheck, verify_gate, tool_guard, repair_loop)", "lease-gated MLX engine, residency admission, and micro-batch scheduler (engram/mlx)"]
+      not_here: ["model-specific MLX/Metal 4 kernels (lfm3-mlx)", "multi-timescale search and ABBA admission (octave)", "personal policy and context resolution (z0intelligence)", "evaluation datasets, raw traces, and cloud runners (z0-hillclimb, z0evals)", "host GPU arbitration broker daemon (home)"]
+    onboard:
+      gate: generic
+      steps: []
+  lfm3-mlx:
+    name: lfm3-mlx
+    repo: kvnloo/lfm3-mlx
+    kind: runtime
+    status: experimental
+    execution: canary
+    owner: Runtime
+    summary: >
+      Apple Silicon MLX and Metal 4 inference engine for PLE-free LFM3 hybrid ShortConv+GQA models, consumed lazily by engram.
+    required: false
+    profiles: []
+    depends_on: []
+    integrates_with: [engram, octave]
+    provides: []
+    consumes: []
+    install:
+      clone: https://github.com/kvnloo/lfm3-mlx.git
+      branch: main
+      ref: 3825405ae003fdc123dbaaf65cc9e65c01918201
+      command: echo 'Boundary entry only; install from the repo README.'
+    boundaries:
+      owns: ["Apple Silicon MLX and Metal 4 decode kernels for PLE-free LFM3 hybrid ShortConv+GQA models", "compiled B=1..64 batched decoder and checkpoint weight-key contract", "fail-closed local benchmark CLI emitting octave JSON"]
+      not_here: ["L1 caching, prefix store, cartridge routing, and inference governance (engram)", "multi-timescale search and promotion engine (octave)", "benchmark datasets, traces, and cloud eval runners (z0-hillclimb, z0evals)", "model weights"]
+    onboard:
+      gate: generic
+      steps: []
+  octave:
+    name: octave
+    repo: kvnloo/octave
+    kind: research
+    status: experimental
+    execution: canary
+    owner: Research
+    summary: >
+      Domain-agnostic multi-timescale AutoKernel optimization engine: fail-closed cut-list gating, interleaved ABBA paired-bootstrap evidence ledgers, MAP-Elites archive, and SHA-256 atomic admission.
+    required: false
+    profiles: []
+    depends_on: []
+    integrates_with: [engram, lfm3-mlx, evolution-lab]
+    provides: []
+    consumes: []
+    install:
+      clone: https://github.com/kvnloo/octave.git
+      branch: main
+      ref: 9384eba86af0a8fe7c12a58ff8fb9b9be800806b
+      command: echo 'Boundary entry only; install from the repo README.'
+    boundaries:
+      owns: ["domain-agnostic multi-timescale optimization ladder and scheduler", "fail-closed cut-list gating and interleaved ABBA paired-bootstrap evidence ledger", "MAP-Elites archive, SHA-256 atomic admission, and TargetAdapter contract"]
+      not_here: ["specific target kernels, shaders, or cartridges (lfm3-mlx, engram)", "domain solvers and contest-specific content", "model training, fleet host config, and secrets"]
+    onboard:
+      gate: generic
+      steps: []
+  z0-hillclimb:
+    name: z0-hillclimb
+    repo: kvnloo/z0-hillclimb
+    kind: research
+    status: experimental
+    execution: canary
+    owner: Research
+    summary: >
+      Private fleet hill-climb experiments, cloud GPU evaluation harnesses, raw traces, and model fine-tuning/autoresearch runs.
+    required: false
+    profiles: []
+    depends_on: []
+    integrates_with: [engram, lfm3-mlx, octave, z0evals]
+    provides: []
+    consumes: []
+    install:
+      clone: https://github.com/kvnloo/z0-hillclimb.git
+      branch: main
+      ref: 78435821cc3d5756ba6ee1785c397f6d8fa8c90d
+      command: echo 'Private repo; not installable from this registry.'
+    boundaries:
+      owns: ["private fleet hill-climb experiments, cloud GPU eval runners, and raw traces", "private benchmark receipts, iteration logs, and model training or fine-tuning runs"]
+      not_here: ["public reusable L1 serving and governance runtime (engram)", "public standalone MLX kernels (lfm3-mlx)", "domain-agnostic optimization engine (octave)", "curated public eval publication site (z0evals)"]
+    onboard:
+      gate: generic
+      steps: []
