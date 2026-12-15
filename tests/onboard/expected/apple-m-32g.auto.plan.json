@@ -78,7 +78,7 @@
   "llm": "local",
   "mode": "auto",
   "pin_policy": "pinned",
-  "plan_hash": "5cfc0b8d05cb9185b03cb9b8cea1d242a4e83a64e852008187f424f8faf83e45",
+  "plan_hash": "041c9c9edad42c4da31d708d9bd286e6f75170a8282da6d22680fde9443bac51",
   "prepared_path": [
     "/opt/homebrew/bin",
     "/usr/bin",
@@ -86,7 +86,7 @@
   ],
   "profile": "personal",
   "registry": {
-    "registry/components.yaml": "0b69979a3fa8bff3ed8e6a39f9b13053bb4c0fbe3386cc3d28e27ae9445860fb",
+    "registry/components.yaml": "cd4475dc12b2865382bff8777eb7f4c0486437c47909561d9e3cba530ef4715c",
     "registry/harnesses.yaml": "1c2b9ba37ca974e4aa1ed1f6990561ea303fc7e1f73c0fb4c6cc4802d5b4a7b8",
     "registry/onboarding.yaml": "81fd5227e9ba0d0c90cb7a99fd21a3891bc50c3e46c210913b8af389db65fa7c",
     "registry/profiles.yaml": "8ef0b2b147bf7db252328ee9cfc981a81867bcf6533362621138bee1abd2e6eb",

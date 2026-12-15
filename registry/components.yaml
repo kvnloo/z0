@@ -1151,3 +1151,30 @@ components:
     onboard:
       gate: generic
       steps: []
+  blink:
+    name: blink
+    repo: kvnloo/blink
+    kind: research
+    status: experimental
+    execution: shadow
+    owner: Research
+    summary: >
+      Private portable self-tuning WGSL display engine (Reflex + TV), restoration/SR
+      training harness, and Octave-gated verification receipts.
+    required: false
+    profiles: []
+    depends_on: []
+    integrates_with: [octave]
+    provides: []
+    consumes: []
+    install:
+      clone: https://github.com/kvnloo/blink.git
+      branch: main
+      ref: b560f41b6425eefbc0c1784eceb33ad755c6b155
+      command: echo 'Private repo; not installable from this registry.'
+    boundaries:
+      owns: ["parameterized WGSL display/upscale/restore shaders and per-device AutoKernel tuner", "restoration/SR training and batched evaluation harness", "sealed multi-source media evaluation manifest and canonical paired reducer adapter"]
+      not_here: ["generic multi-timescale optimization engine and clustered statistics (octave)", "shared L1 SLM caching (engram)", "10-foot TV UI shell (z0live-tv)"]
+    onboard:
+      gate: generic
+      steps: []
