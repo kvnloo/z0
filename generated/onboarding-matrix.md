@@ -4,6 +4,7 @@
 |-----------|------|-------------|-------|-------|------------|-----------|----------|
 | `agenttrace` | generic |  | git, python>=3.10 | 4 | - | - | - |
 | `aodl` | generic |  | git, python>=3.10 | 4 | - | - | - |
+| `blink` | generic |  | - | 0 | - | - | - |
 | `dash` | dash | yes | bun>=1.4.3, git, python>=3.10 | 20 | services | 1 | dash-bridge.service (tailnet_ipv4:4747) |
 | `engram` | generic |  | - | 0 | - | - | - |
 | `evolution-lab` | generic |  | git, python>=3.10 | 4 | - | - | - |

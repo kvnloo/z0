@@ -4,6 +4,7 @@
 |-----------|---|---|---|---|---|---|---|
 | `agenttrace` |  |  |  |  |  |  | yes |
 | `aodl` |  |  |  |  |  |  | yes |
+| `blink` |  |  |  |  |  |  |  |
 | `dash` |  |  |  |  |  |  |  |
 | `engram` |  |  |  |  |  |  |  |
 | `evolution-lab` |  |  |  |  |  | yes | yes |
