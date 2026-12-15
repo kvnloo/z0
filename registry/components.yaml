@@ -1059,3 +1059,95 @@ components:
     onboard:
       gate: generic
       steps: []
+  engram:
+    name: Engram
+    repo: kvnloo/engram
+    kind: memory
+    status: experimental
+    execution: canary
+    owner: Memory
+    summary: >
+      Local shared L1 caching (L1-A exact/normalized response, L1-B hybrid prefix state,
+      L1-C verified champions and graveyard, L1-D fail-closed cartridge routing),
+      Weight-KB serving and registry (engram/weight_kb/, lease-gated engram/mlx/weight_kb.py),
+      and local SLM inference governance.
+    required: false
+    profiles: []
+    depends_on: []
+    integrates_with: [z0intelligence, octave, tokenomics]
+    provides: []
+    consumes: []
+    install:
+      clone: https://github.com/kvnloo/engram.git
+      branch: main
+      ref: 535d6c2365772d18f83df9660cbb0f4243c552db
+      command: echo 'Boundary entry only; install from the repo README.'
+    docs:
+      readme: README.md
+    boundaries:
+      owns: ["local shared L1 caching (L1-A/B/C/D)", "Weight-KB serving and registry (engram/weight_kb/, lease-gated engram/mlx/weight_kb.py)", "prefix state caching", "local SLM inference governance and residency admission"]
+      not_here: ["model training and Weight-KB compilation (octave-field)", "token and cost accounting (tokenomics)", "multi-tier cloud routing and orchestration (z0intelligence)"]
+    onboard:
+      gate: generic
+      public_ready: [revs_on_origin]
+      steps: []
+  octave:
+    name: Octave
+    repo: kvnloo/octave
+    kind: research
+    status: experimental
+    execution: canary
+    owner: Research
+    summary: >
+      Domain-agnostic multi-timescale AutoKernel optimization engine (O0..O4): fail-closed
+      cut-list gating, ABBA and paired-bootstrap evidence gate with immutable ledger,
+      MAP-Elites archive, and SHA-256 atomic admission. Pure stdlib Python.
+    required: false
+    profiles: []
+    depends_on: []
+    integrates_with: [evolution-lab, engram]
+    provides: []
+    consumes: []
+    install:
+      clone: https://github.com/kvnloo/octave.git
+      branch: main
+      ref: 9384eba86af0a8fe7c12a58ff8fb9b9be800806b
+      command: echo 'Boundary entry only; install from the repo README.'
+    docs:
+      readme: README.md
+      architecture: docs/ARCHITECTURE.md
+    boundaries:
+      owns: ["domain-agnostic multi-timescale optimization engine (O0..O4)", "fail-closed cut-list gating", "ABBA and paired-bootstrap evidence gate and immutable ledger", "MAP-Elites archive", "SHA-256 atomic admission and TargetAdapter contract"]
+      not_here: ["specific target kernels and compilers (octave-field)", "model training", "host and fleet configuration"]
+    onboard:
+      gate: generic
+      public_ready: [revs_on_origin]
+      steps: []
+  octave-field:
+    name: octave-field
+    repo: kvnloo/octave-field
+    kind: research
+    status: experimental
+    execution: shadow
+    owner: Research
+    summary: >
+      Private research compiler and quantization harness: TPU/JAX Hessian null-space
+      Weight-KB compiler, Stage-3 sleep consolidation, on-policy GPTQ+STE quantization
+      tracks, and A100 Voltron swarm packing microbenchmarks.
+    required: false
+    profiles: []
+    depends_on: []
+    integrates_with: [octave, engram, z0intelligence]
+    provides: []
+    consumes: []
+    install:
+      clone: https://github.com/kvnloo/octave-field.git
+      branch: main
+      ref: deb3b447875fc84598e5c6294ae14c1120ec372d
+      command: echo 'Private repo; not installable from this registry.'
+    boundaries:
+      owns: ["TPU/JAX Hessian null-space Weight-KB compiler", "Stage-3 sleep consolidation", "on-policy GPTQ+STE quantization tracks", "A100 Voltron swarm packing microbenchmarks"]
+      not_here: ["local serving and L1 caching (engram)", "multi-tier orchestration (z0intelligence)", "generic optimizer loop (octave)", "competition data and sealed evaluation splits"]
+    onboard:
+      gate: generic
+      steps: []

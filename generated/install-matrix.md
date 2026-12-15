@@ -5,6 +5,7 @@
 | `agenttrace` |  |  |  |  |  |  | yes |
 | `aodl` |  |  |  |  |  |  | yes |
 | `dash` |  |  |  |  |  |  |  |
+| `engram` |  |  |  |  |  |  |  |
 | `evolution-lab` |  |  |  |  |  | yes | yes |
 | `flow` |  |  |  | yes |  |  | yes |
 | `flow-director` |  |  |  |  |  |  |  |
@@ -17,6 +18,8 @@
 | `kerdoios` |  |  |  |  | yes |  | yes |
 | `limitless` |  |  |  |  |  |  |  |
 | `memento` |  |  |  |  |  |  |  |
+| `octave` |  |  |  |  |  |  |  |
+| `octave-field` |  |  |  |  |  |  |  |
 | `oh-my-pi` | yes | yes | yes | yes | yes |  | yes |
 | `oss-factory` |  |  |  |  |  |  |  |
 | `taste-skill` |  |  |  |  |  |  |  |

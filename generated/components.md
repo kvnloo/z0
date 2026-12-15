@@ -5,6 +5,7 @@
 | `agenttrace` | AgentTrace | observability | experimental | log_only | `kvnloo/agenttrace` | `6848aa10df9d` |
 | `aodl` | AODL | contract | experimental | shadow | `kvnloo/aodl` | `416736c80a72` |
 | `dash` | Dash | interface | canary | live | `kvnloo/dash` | `5f3ee27f6e43` |
+| `engram` | Engram | memory | experimental | canary | `kvnloo/engram` | `535d6c236577` |
 | `evolution-lab` | Evolution Lab | research | experimental | shadow | `kvnloo/evolution-lab` | `1c9b5235d341` |
 | `flow` | Flow | desktop | experimental | shadow | `kvnloo/.files` | `5259013185d9` |
 | `flow-director` | flow-director | measurement | experimental | canary | `kvnloo/flow-director` | `210f130ea767` |
@@ -17,6 +18,8 @@
 | `kerdoios` | Kerdoios | compute | experimental | live | `kvnloo/kerdoios` | `cdb43b05a328` |
 | `limitless` | Limitless | plugin | experimental | canary | `kvnloo/limitless` | `dc8e8abfb437` |
 | `memento` | Memento | memory | idea | shadow | `kvnloo/Memento` | `513a80c2ba15` |
+| `octave` | Octave | research | experimental | canary | `kvnloo/octave` | `9384eba86af0` |
+| `octave-field` | octave-field | research | experimental | shadow | `kvnloo/octave-field` | `deb3b447875f` |
 | `oh-my-pi` | OMP (Oh My Pi) | runtime | canary | canary | `kvnloo/oh-my-pi` | `d707478d4c5c` |
 | `oss-factory` | oss-factory | research | experimental | canary | `kvnloo/oss-factory` | `5bd64af3c957` |
 | `taste-skill` | taste-skill | research | experimental | canary | `kvnloo/taste-skill` | `72844fc549f5` |
