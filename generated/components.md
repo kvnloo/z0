@@ -4,6 +4,7 @@
 |----|------|------|--------|-----------|------|------------|
 | `agenttrace` | AgentTrace | observability | experimental | log_only | `kvnloo/agenttrace` | `6848aa10df9d` |
 | `aodl` | AODL | contract | experimental | shadow | `kvnloo/aodl` | `416736c80a72` |
+| `blink` | blink | research | experimental | shadow | `kvnloo/blink` | `b560f41b6425` |
 | `dash` | Dash | interface | canary | live | `kvnloo/dash` | `5f3ee27f6e43` |
 | `engram` | Engram | memory | experimental | canary | `kvnloo/engram` | `535d6c236577` |
 | `evolution-lab` | Evolution Lab | research | experimental | shadow | `kvnloo/evolution-lab` | `1c9b5235d341` |
